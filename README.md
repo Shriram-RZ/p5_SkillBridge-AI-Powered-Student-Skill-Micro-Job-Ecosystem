@@ -29,7 +29,7 @@ SkillBridge feels like **LinkedIn + Upwork + Notion AI + Discord for students**.
 | Backend | Python 3.11 · FastAPI · SQLAlchemy 2 · Alembic · Pydantic v2 |
 | Database | PostgreSQL 16 |
 | Auth | Custom JWT · bcrypt · HTTP-only cookies |
-| AI | Google Gemini Flash (`gemini-flash-latest`) via REST |
+| AI | Groq (`llama-3.3-70b-versatile`) via OpenAI-compatible REST |
 | Storage | Cloudinary |
 | Deploy | Vercel (frontend) · Railway / Render (backend + Postgres) |
 
@@ -46,7 +46,7 @@ SkillBridge feels like **LinkedIn + Upwork + Notion AI + Discord for students**.
 │   │   ├── models/           # SQLAlchemy models
 │   │   ├── schemas/          # Pydantic schemas
 │   │   ├── services/         # AI + business logic
-│   │   ├── prompts/          # Gemini prompt templates
+│   │   ├── prompts/          # AI prompt templates
 │   │   └── main.py
 │   ├── alembic/
 │   ├── requirements.txt
@@ -83,7 +83,7 @@ cd backend
 python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-cp .env.example .env               # fill values (DB url, JWT secret, Gemini key)
+cp .env.example .env               # fill values (DB url, JWT secret, Groq key)
 
 # Initialize Postgres (create a DB called `skillbridge`)
 alembic upgrade head               # or run app once — tables auto-create on startup
@@ -116,7 +116,7 @@ JWT_SECRET=change-me-to-a-long-random-string
 JWT_ALGORITHM=HS256
 JWT_ACCESS_EXPIRES_MIN=60
 JWT_REFRESH_EXPIRES_DAYS=14
-GEMINI_API_KEY=your-gemini-flash-key
+GROQ_API_KEY=your-groq-api-key
 CLOUDINARY_URL=cloudinary://key:secret@cloud-name
 CORS_ORIGINS=http://localhost:3000
 ```
@@ -132,10 +132,10 @@ NEXT_PUBLIC_APP_NAME=SkillBridge
 
 ## 🧠 AI Integration
 
-All AI calls go through `backend/app/services/ai_service.py`, which wraps the Gemini Flash REST endpoint:
+All AI calls go through `backend/app/services/ai_service.py`, which wraps the Groq OpenAI-compatible chat completions endpoint:
 
 ```
-POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent
+POST https://api.groq.com/openai/v1/chat/completions
 ```
 
 Features:

@@ -5,7 +5,7 @@ import { CheckCircle2, Circle, Compass } from "lucide-react";
 
 const STEPS = [
   { title: "Master FastAPI fundamentals", duration: "2 weeks", category: "skill", done: true },
-  { title: "Build AI study buddy (Next.js + FastAPI + Gemini)", duration: "3 weeks", category: "project", done: true },
+  { title: "Build AI study buddy (Next.js + FastAPI + Groq)", duration: "3 weeks", category: "project", done: true },
   { title: "Ship vector search project with pgvector", duration: "2 weeks", category: "project", done: false, active: true },
   { title: "Pair-program 5 LeetCode mediums", duration: "2 weeks", category: "interview", done: false },
   { title: "Open-source: contribute 2 PRs to LangChain", duration: "3 weeks", category: "networking", done: false },

@@ -44,7 +44,7 @@ export default function ForgotPasswordPage() {
         </div>
         <h1 className="font-display text-2xl font-bold tracking-tight">Check your email</h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          If an account with that email exists, we've sent a reset link.
+          If an account with that email exists, we&apos;ve sent a reset link.
         </p>
         {resetToken && (
           <div className="mt-4 break-words rounded-xl border border-amber-400/30 bg-amber-400/5 p-3 text-xs text-amber-200">
@@ -74,7 +74,7 @@ export default function ForgotPasswordPage() {
       <div className="mb-6 text-center">
         <h1 className="font-display text-3xl font-bold tracking-tight gradient-text">Forgot password</h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          Enter your email and we'll send you a reset link.
+          Enter your email and we&apos;ll send you a reset link.
         </p>
       </div>
 

@@ -83,7 +83,7 @@ export function SkillDemo() {
 
             <div className="mt-6 flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-muted-foreground">
               <Sparkles className="h-4 w-4 text-[hsl(var(--electric))]" />
-              <span className="flex-1">Gemini Flash analyzing 7 dimensions…</span>
+              <span className="flex-1">Groq analyzing 7 dimensions…</span>
               <Zap className="h-4 w-4 text-[hsl(var(--neon))]" />
             </div>
           </motion.div>

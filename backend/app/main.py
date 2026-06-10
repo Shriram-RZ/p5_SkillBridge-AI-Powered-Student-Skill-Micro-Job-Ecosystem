@@ -33,6 +33,17 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
+@app.middleware("http")
+async def unhandled_exception_middleware(request, call_next):
+    """Catch unhandled exceptions inside the CORS layer so error responses
+    still carry CORS headers (otherwise browsers report them as CORS failures)."""
+    try:
+        return await call_next(request)
+    except Exception:  # noqa: BLE001
+        logger.exception("Unhandled error on %s %s", request.method, request.url.path)
+        return JSONResponse(status_code=500, content={"detail": "Internal server error"})
+
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.CORS_ORIGINS,

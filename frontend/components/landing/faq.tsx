@@ -11,7 +11,7 @@ const FAQS = [
   },
   {
     q: "Which AI model powers SkillBridge?",
-    a: "We use Google Gemini Flash for its speed and reasoning quality. Outputs are structured JSON with retry handling, so the experience stays snappy and reliable.",
+    a: "We use Groq-hosted Llama models for their speed and reasoning quality. Outputs are structured JSON with retry handling, so the experience stays snappy and reliable.",
   },
   {
     q: "Can I post a gig as a startup or recruiter?",

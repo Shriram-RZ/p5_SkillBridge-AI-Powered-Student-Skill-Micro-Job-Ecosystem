@@ -58,7 +58,7 @@ export default function DashboardPage() {
             <span className="gradient-text-brand">{user?.full_name?.split(" ")[0] ?? "friend"}</span>
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            Here's where you stand and where to focus today.
+            Here&apos;s where you stand and where to focus today.
           </p>
         </div>
         <div className="flex gap-2">
@@ -229,7 +229,7 @@ export default function DashboardPage() {
             ))
           ) : (
             <div className="py-6 text-center text-sm text-muted-foreground">
-              You're all caught up. Nice.
+              You&apos;re all caught up. Nice.
             </div>
           )}
         </CardContent>

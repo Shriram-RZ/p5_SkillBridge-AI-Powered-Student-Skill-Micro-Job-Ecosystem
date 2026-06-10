@@ -2,7 +2,7 @@
 
 import { create } from "zustand";
 
-import { api, ApiError, setToken } from "@/lib/api";
+import { api, ApiError, getToken, setToken } from "@/lib/api";
 import type { AuthResponse, User } from "@/lib/types";
 
 interface AuthState {
@@ -26,6 +26,10 @@ export const useAuth = create<AuthState>((set) => ({
   ready: false,
 
   async bootstrap() {
+    if (!getToken()) {
+      set({ user: null, ready: true });
+      return;
+    }
     try {
       const user = await api<User>("/api/v1/auth/me");
       set({ user, ready: true });

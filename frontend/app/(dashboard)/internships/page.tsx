@@ -11,7 +11,6 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { PageHeader } from "@/components/dashboard/page-header";
 
 import { api, ApiError } from "@/lib/api";
-import { relativeTime } from "@/lib/utils";
 
 interface Internship {
   id: string;

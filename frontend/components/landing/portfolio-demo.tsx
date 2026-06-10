@@ -6,7 +6,7 @@ import { ExternalLink, Github, Sparkles, Star } from "lucide-react";
 const PROJECTS = [
   {
     title: "Lumen — AI study companion",
-    blurb: "Notes → flashcards in <2s. Built with Next.js, FastAPI, Gemini.",
+    blurb: "Notes → flashcards in <2s. Built with Next.js, FastAPI, Groq.",
     stack: ["Next.js", "FastAPI", "pgvector"],
     stars: 412,
   },
@@ -66,7 +66,7 @@ export function PortfolioDemo() {
 
             <div className="grid gap-6 p-8 md:grid-cols-[1fr_2fr]">
               <div>
-                <div className="text-xs uppercase tracking-widest text-[hsl(var(--electric))]">Hello, I'm</div>
+                <div className="text-xs uppercase tracking-widest text-[hsl(var(--electric))]">Hello, I&apos;m</div>
                 <div className="mt-1 font-display text-3xl font-bold">Jane Patel</div>
                 <div className="mt-1 text-muted-foreground">CS junior · building AI tools that help students learn faster</div>
                 <div className="mt-5 flex gap-2">

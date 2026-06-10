@@ -74,7 +74,7 @@ export default function SkillAnalyzerPage() {
       <PageHeader
         eyebrow="AI Skill Analyzer"
         title="Map your career-readiness in 30 seconds"
-        subtitle="Drop in your resume, GitHub, and portfolio. Gemini scores you across 7 dimensions."
+        subtitle="Drop in your resume, GitHub, and portfolio. Groq scores you across 7 dimensions."
       />
 
       <div className="grid gap-4 lg:grid-cols-2">
@@ -294,7 +294,7 @@ export default function SkillAnalyzerPage() {
                 </div>
                 <div className="font-display text-lg font-semibold">Your analysis will appear here</div>
                 <p className="max-w-sm text-sm text-muted-foreground">
-                  Add at least one input on the left and hit run. We'll handle the rest in seconds.
+                  Add at least one input on the left and hit run. We&apos;ll handle the rest in seconds.
                 </p>
               </motion.div>
             )}

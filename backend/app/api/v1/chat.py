@@ -11,7 +11,7 @@ from app.api.deps import CurrentUser, DBSession
 from app.models.chat import ChatMessage, ChatSession
 from app.prompts import study_assistant_system
 from app.schemas.chat import ChatMessageIn, ChatMessageOut, ChatSessionOut, ChatStartIn
-from app.services.ai_service import ai_service
+from app.services.ai_service import AIServiceError, ai_service
 
 router = APIRouter(prefix="/chat", tags=["chat"])
 
@@ -78,7 +78,10 @@ async def send_message(
     transcript = "\n".join(f"{m.role.upper()}: {m.content}" for m in history)
 
     system = KIND_SYSTEM.get(session.kind, study_assistant_system)
-    reply = await ai_service.generate(transcript, system=system, temperature=0.7)
+    try:
+        reply = await ai_service.generate(transcript, system=system, temperature=0.7)
+    except AIServiceError as exc:
+        raise HTTPException(status_code=status.HTTP_502_BAD_GATEWAY, detail=str(exc)) from exc
 
     assistant_msg = ChatMessage(session_id=session.id, role="assistant", content=reply or "")
     db.add(assistant_msg)
@@ -113,9 +116,14 @@ async def stream_message(
 
     async def generator():
         full = []
-        async for chunk in ai_service.stream(transcript, system=system):
-            full.append(chunk)
-            yield f"data: {json.dumps({'delta': chunk})}\n\n"
+        try:
+            async for chunk in ai_service.stream(transcript, system=system):
+                full.append(chunk)
+                yield f"data: {json.dumps({'delta': chunk})}\n\n"
+        except AIServiceError as exc:
+            yield f"data: {json.dumps({'error': str(exc)})}\n\n"
+            yield "data: [DONE]\n\n"
+            return
         # Persist final message after stream completes
         with db.begin_nested():
             db.add(ChatMessage(session_id=session.id, role="assistant", content="".join(full)))

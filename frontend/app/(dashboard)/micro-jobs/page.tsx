@@ -115,7 +115,7 @@ export default function MicroJobsPage() {
                 </div>
                 <div className="font-display text-lg font-semibold">No matches yet</div>
                 <p className="max-w-sm text-sm text-muted-foreground">
-                  Hit "Get AI matches" above. We'll rank live gigs by your profile and skill graph.
+                  Hit &quot;Get AI matches&quot; above. We&apos;ll rank live gigs by your profile and skill graph.
                 </p>
               </CardContent>
             </Card>
