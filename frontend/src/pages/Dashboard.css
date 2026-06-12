@@ -1,0 +1,41 @@
+.dashboard-bottom {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+@media (max-width: 900px) { .dashboard-bottom { grid-template-columns: 1fr; } }
+
+.dashboard-achievements { grid-column: 1 / -1; }
+
+.skill-bars { display: flex; flex-direction: column; gap: 1rem; }
+.skill-bar-row { display: flex; flex-direction: column; gap: 0.3rem; }
+.skill-bar-label { display: flex; justify-content: space-between; font-size: 0.875rem; }
+
+.notif-list { display: flex; flex-direction: column; gap: 0.75rem; }
+.notif-item { display: flex; align-items: flex-start; gap: 0.75rem; }
+.notif-kind-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  margin-top: 0.4rem;
+  flex-shrink: 0;
+  background: var(--primary);
+}
+.notif-kind-dot[data-kind="match"] { background: var(--success); }
+.notif-kind-dot[data-kind="achievement"] { background: var(--warning); }
+.notif-kind-dot[data-kind="application"] { background: var(--secondary); }
+.notif-title { font-size: 0.875rem; font-weight: 600; }
+
+.achievements-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 0.75rem; }
+.achievement-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.75rem 0.5rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  text-align: center;
+}
+.achievement-icon { font-size: 1.75rem; }
+.achievement-title { font-size: 0.7rem; color: var(--text-muted); line-height: 1.3; }

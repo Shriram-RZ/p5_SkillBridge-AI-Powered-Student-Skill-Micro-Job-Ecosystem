@@ -1,0 +1,13 @@
+.portfolio-header-row { display: flex; justify-content: flex-end; margin-bottom: 1.25rem; }
+.portfolio-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.25rem; }
+.portfolio-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; display: flex; flex-direction: column; gap: 0.75rem; }
+.portfolio-card-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.75rem; }
+.portfolio-projects { display: flex; flex-direction: column; gap: 0.5rem; }
+.portfolio-project-item { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.6rem 0.75rem; display: flex; flex-direction: column; gap: 0.35rem; }
+.portfolio-card-footer { display: flex; gap: 0.5rem; margin-top: auto; }
+
+.portfolio-projects-section { margin: 1rem 0; }
+.project-add-form { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 0.75rem; }
+.project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.project-tag { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.25rem 0.6rem; background: rgba(99,102,241,0.12); border: 1px solid rgba(99,102,241,0.3); border-radius: 9999px; font-size: 0.8rem; }
+.project-tag button { background: none; color: var(--text-muted); cursor: pointer; line-height: 1; }

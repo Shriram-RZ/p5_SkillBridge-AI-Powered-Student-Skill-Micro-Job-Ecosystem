@@ -1,51 +1,46 @@
 name: skillbridge
 
 services:
-  db:
-    image: postgres:16-alpine
+  mongo:
+    image: mongo:7-jammy
     environment:
-      POSTGRES_USER: skillbridge
-      POSTGRES_PASSWORD: skillbridge
-      POSTGRES_DB: skillbridge
+      MONGO_INITDB_DATABASE: skillbridge
     volumes:
-      - pgdata:/var/lib/postgresql/data
+      - mongodata:/data/db
     ports:
-      - "5432:5432"
+      - "27017:27017"
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U skillbridge -d skillbridge"]
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
       interval: 5s
       timeout: 5s
       retries: 10
 
   backend:
     build: ./backend
-    # Secrets (GROQ_API_KEY, JWT_SECRET, ...) are read from .env files;
-    # root .env and backend/.env both work, backend/.env wins.
     env_file:
       - path: ./.env
         required: false
       - path: ./backend/.env
         required: false
-    # environment overrides env_file: pin the values that must point at
-    # the compose network, not at localhost.
     environment:
-      DATABASE_URL: postgresql+psycopg://skillbridge:skillbridge@db:5432/skillbridge
+      MONGODB_URI: mongodb://mongo:27017/skillbridge
       CORS_ORIGINS: http://localhost:3000
+      PORT: "8000"
     ports:
       - "8000:8000"
     depends_on:
-      db:
+      mongo:
         condition: service_healthy
 
   frontend:
     build:
       context: ./frontend
       args:
-        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8000}
+        VITE_API_URL: ${VITE_API_URL:-http://localhost:8000}
     ports:
       - "3000:3000"
     depends_on:
       - backend
 
 volumes:
-  pgdata:
+  mongodata:
